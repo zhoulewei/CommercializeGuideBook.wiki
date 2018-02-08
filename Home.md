@@ -86,7 +86,22 @@ if(strategyConfig != null && adTriggerType != -1 && !strategyConfig.meetAdTrigge
 广告展示由AdDisplay和AllinoneAdView完成。
 AdDisplay将各种广告源的素材分解组装成本地通用的广告素材类，同时将部分策略传递给AllinoneAdView。
 AllinoneAdView获取到策略，交由内部的BaseNativeAdView组装成广告界面。
-具体使用
+具体使用如下
+```
+AllinoneAdView allinoneAdView = AllinoneAdView.newAllinoneAdView(layoutId, null);
+Intent intent = AdDisplay.makeIntent(adCacheKey, ad);
+intent.putExtra(AdDisplay.KEY_XXX, value);
+allinoneAdView.setData(intent);
+View adView = allinoneAdView.getViewAndRemoveParent();
+```
+全屏广告的展示也是类似的，通过AdDisplay展示，代码如下
+```
+new AdDisplay.Builder(context, XXXActivity.class)
+     .setFakeAdOwner(false)
+     .setKey(adCacheKey)
+     .setLayoutId(layoutId)
+     .show(ad);
+```
 Native广告接入，InAppStrage使用，BaseNatvieView使用
 Native广告
 全屏广告接入，AdDisplay使用
