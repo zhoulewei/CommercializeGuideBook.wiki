@@ -102,6 +102,63 @@ new AdDisplay.Builder(context, XXXActivity.class)
      .setLayoutId(layoutId)
      .show(ad);
 ```
+AdDisplay的相关参数如下：  
+| key | 说明 | 变量类型 |
+| ------- | :-----------------: | ---------: |
+| KEY_KEY | 广告Cache key | String |
+|KEY_STYLE|广告样式|int|
+|KEY_LAYOUT_ID|广告layout的id|int| 
+|KEY_FAKE_AD_OWNER|是否需要设置TaskDescription|boolean| 
+,可自由定义，0则随机样式，如果设置KEY_LAYOUT_ID，则以KEY_LAYOUT_ID为主
+，默认为true，true，则会修改activity的标题和icon
+    /**
+     * boolean值，是否需要设置TaskDescription，默认为true
+     * true，则会修改activity的标题和icon
+     */
+    public static final String KEY_FAKE_AD_OWNER = "fale_ad_owner";
+    /**
+     * @see AdTouchType
+     */
+    public static final String KEY_TOUCH_TYPE = "touch_type";
+    /**
+     * int值，广告取消按钮大小（百分比）0~99，如设置50后，会把下载按钮分开成2个按钮，一个取消，一个下载
+     * 默认0，0则不显示取消按钮
+     */
+    public static final String KEY_CANCEL_CLICK_AREA = "click_area";
+    /**
+     * @see AdStyleType int值，1：默认全屏广告，2：上部日历，下部广告，可上下滚动
+     */
+    public static final String KEY_STYLE_TYPE = "style_type";
+    /**
+     * boolean值：是否需要设置广告大图或视频的最大高度，默认不需要
+     */
+    public static final String KEY_LIMIT_AD_HEIGHT = "limit_ad_height";
+    /**
+     * int值，封面大图的最大高度，设置{@link AdDisplay#KEY_LIMIT_AD_HEIGHT}后有效
+     */
+    public static final String KEY_AD_COVER_MAX_HEIHGT = "ad_cover_max_height";
+    /**
+     * boolean值：是否需要检查fb广告的title和detail的文字能不能显示完整
+     */
+    public static final String KEY_CHECK_TITLE_AND_DETAIL_VIEW = "check_title_and_detail_view";
+    /**
+     * 场景名
+     */
+    public static final String KEY_SCENE_NAME = "scene_name";
+    /**
+     * 稀释值,目前只稀释fb
+     */
+    public static final String KEY_EXTRAS_TIME = "extras_time";
+    /**
+     * 广告图片默认id
+     */
+    public static final String KEY_DEFAULT_RES_ID = "default_res_id";
+    /**
+     * boolean值，自适应广告大图，默认false
+     * true，则会根据图片比例对控件进行放大
+     * false，图片本身按比例居中缩放
+     */
+    public static final String KEY_CHECK_ADAPTIVE_COVER_IMAGE = "check_cover_image";
 Native广告接入，InAppStrage使用，BaseNatvieView使用
 Native广告
 全屏广告接入，AdDisplay使用
