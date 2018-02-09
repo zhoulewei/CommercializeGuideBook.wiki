@@ -96,7 +96,7 @@ if(strategyConfig != null && adTriggerType != -1 && !strategyConfig.meetAdTrigge
     return;
 }
 ```
-### 广告  
+#### 广告  
 广告的加载由AdProvider完成，具体操作为：
 ```
     AdManager.AdRequest adRequest = new AdManager.AdRequest();
@@ -193,11 +193,13 @@ new AdDisplay.Builder(context, XXXActivity.class)
 - registerViewForInteraction(View,View,List<View>):void    注册广告可点击的View，参数分别为广告View,按钮View,其他可点击View。部分广告以此作为展示标志
 - unregisterViewForInteraction():void    注销广告点击。
 - getAdType()    获取广告的类型
+
 新广告接入时，主要实现的是loadInternal函数，需要处理新广告源的加载，以及各个状态调用相应父类的回调。
 不同的广告类型出了继承基础类之外，还需根据不同广告类型继承相应的接口。目前有三种广告类型，对应接口为：
 1. native广告，对应INativeAd。主要实现获取广告素材的接口。
 2. banner广告，对应IViewAd。主要实现获取对应banner view的接口。
 3. 全屏广告，对应IInterstitialAd。主要实现广告自身展示的接口。
+
 在加入广告源时，将新的广告放于[commercialize_base/ad-source](http://10.8.0.1/gitlab/mutour/CommercializeSDK/tree/develop/commercialize_base/ad-source)中，以src,src-no-op分别实现正常加载跟空加载的情况，方便应用选择广告源。
 ## 四、其他  
 广告政策
