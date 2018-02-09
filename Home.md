@@ -1,4 +1,5 @@
 ## 一、 基本接入  
+#### 基础配置
 商业化的代码网址为[CommercializeSDK.git](http://10.8.0.1/gitlab/mutour/CommercializeSDK.git)，其中包括基础广告，SVIP，应用通用的lib包等。其中广告核心代码包为[commercialize_base](http://10.8.0.1/gitlab/mutour/CommercializeSDK/tree/master/commercialize_base)。
 商业化广告配置文件为CommercializeSDK和CommercializeConfig。
 CommercializeSDK是一个单例的初始化类，广告的初始化基本由此类实现。
@@ -45,19 +46,32 @@ registerActivityLifecycleCallbacks(AdEvadeChecker.getInstance());
 ```
 这是隐藏应用外广告activity的来源应用，防止广告审查及影响留存。
 
+#### 基础广告逻辑
 所有广告都经由AdManager调控。AdMangager负责广告的请求，缓存，销毁。里面维护了HashMap作为广告的缓存，为每个场景广告创建一个AdCacheKey对应存入缓存。主要的接口如下：
 - hasAd(Stirng adkey):boolean   是否有广告
+
 - hasAdAndInvalid(String adkey):boolean   广告是否过期
+
 - loadAd(Context, AdRequest):String  加载广告，返回广告的key
+
 - destoryAd(String):void  销毁广告，未展示过的广告不销毁
+
 - destroyAd(String, boolean):void  是否强制销毁广告
+
 - destoryAll():void  销毁所有广告
+
 - createRequest():AdRequest  创建广告请求类。
+
 - getAd(String):Object  返回广告对象
+
 - isShowing(String):boolean  广告是否正在展示
+
 - getAdType(String):int  获取广告类型。
+
 - equals(Object, Object):boolean  两广告内容是否相同
+
 - isAdMainActivity(Activity):boolean  当前activity是否是广告
+
 - destroyActivity(Activity):boolean  销毁广告Activity，传入activity是广告且销毁成功时返回true
 
 ## 二、应用内接入  
@@ -138,7 +152,7 @@ AdDisplay将各种广告源的素材分解组装成本地通用的广告素材�
 | ----- | :-------------------------: | ------- |
 | KEY_KEY | 广告Cache key | String |
 |KEY_STYLE|广告样式,可自由定义，0则随机样式，如果设置KEY_LAYOUT_ID，则以KEY_LAYOUT_ID为主|int|
-|KEY_LAYOUT_ID|广告layout的id|int| 
+|KEY_LAYOUT_ID|广告layout的id|int|
 |KEY_FAKE_AD_OWNER|是否需要设置TaskDescription，默认为true，true，则会修改activity的标题和icon|boolean|
 |KEY_TOUCH_TYPE|广告点击触发时机，策略下发|AdTouchType|
 |KEY_CANCEL_CLICK_AREA|广告取消按钮大小（百分比）0~99，如设置50后，会把下载按钮分开成2个按钮，一个取消，一个下载,默认0，0则不显示取消按钮，策略下发|int|
