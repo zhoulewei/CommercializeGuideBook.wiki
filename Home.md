@@ -104,7 +104,7 @@ new AdDisplay.Builder(context, XXXActivity.class)
 ```
 AdDisplay的相关参数如下：  
 | key | 说明 | 变量类型 |
-| ------- | :-----------------: | --------- |
+| ----- | :-------------------------: | ------- |
 | KEY_KEY | 广告Cache key | String |
 |KEY_STYLE|广告样式,可自由定义，0则随机样式，如果设置KEY_LAYOUT_ID，则以KEY_LAYOUT_ID为主|int|
 |KEY_LAYOUT_ID|广告layout的id|int| 
